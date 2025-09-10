@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Projects | Ansuman Mohapatra</title>
+  <meta content="Computer Science student and Competitive Programmer showcasing technical projects" name="description">
+  <meta content="competitive programming, software development, C++, Java, Python, Flask, projects, portfolio" name="keywords">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Embedded CSS -->
+  <style>
+    :root {
+      --primary-color: #7b68ee;      /* Slate blue - modern tech feel */
+      --secondary-color: #0e1e25;    /* Dark blue-gray for depth */
+      --accent-color: #00e676;       /* Bright green for highlights */
+      --code-color: #ff5252;         /* Code red highlights */
+      --dark-bg: #121212;            /* Dark background */
+      --medium-bg: #1e1e1e;          /* Medium dark background */
+      --light-bg: #2d2d2d;           /* Light dark background */
+      --text-light: #ffffff;
+      --text-muted: #adb5bd;
+      --card-bg: #1a1a1a;
+      --border-color: #333;
+      --success-color: #00e676;
+      --info-color: #00b0ff;
+      --warning-color: #ffab00;
+      --danger-color: #ff5252;
+    }
+
+    /* General Styling */
+    body {
+      font-family: "Montserrat", sans-serif;
+      color: var(--text-light);
+      background-color: var(--dark-bg);
+      background-image: 
+        radial-gradient(circle at 25px 25px, rgba(123, 104, 238, 0.15) 2%, transparent 0%),
+        radial-gradient(circle at 75px 75px, rgba(0, 230, 118, 0.1) 2%, transparent 0%);
+      background-size: 100px 100px;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 600;
+    }
+
+    .code-font {
+      font-family: "Fira Code", monospace;
+    }
+
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    a:hover {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    /* Header */
+    #header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      transition: all ease-in-out 0.5s;
+      z-index: 9997;
+      padding: 0 15px;
+      background: var(--secondary-color);
+      overflow-y: auto;
+      box-shadow: 0 0 15px rgba(123, 104, 238, 0.15);
+      border-right: 1px solid rgba(123, 104, 238, 0.1);
+    }
+
+    #header .profile {
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    #header .profile img {
+      margin: 15px auto;
+      display: block;
+      width: 120px;
+      border: 4px solid var(--primary-color);
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(123, 104, 238, 0.3);
+    }
+
+    #header .profile h1 {
+      font-size: 24px;
+      margin: 0;
+      padding: 0;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    #header .profile h1 a, 
+    #header .profile h1 a:hover {
+      color: var(--text-light);
+      text-decoration: none;
+    }
+
+    #header .profile .social-links a {
+      font-size: 18px;
+      display: inline-block;
+      background: var(--light-bg);
+      color: var(--text-light);
+      line-height: 1;
+      padding: 8px 0;
+      margin-right: 4px;
+      border-radius: 50%;
+      text-align: center;
+      width: 36px;
+      height: 36px;
+      transition: 0.3s;
+    }
+
+    #header .profile .social-links a:hover {
+      background: var(--primary-color);
+      color: var(--text-light);
+      transform: translateY(-3px);
+    }
+
+    /* Navigation Menu */
+    .nav-menu {
+      padding: 30px 0 0 0;
+    }
+
+    .nav-menu * {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-menu > ul > li {
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-menu a, 
+    .nav-menu a:focus {
+      display: flex;
+      align-items: center;
+      color: var(--text-muted);
+      padding: 12px 15px;
+      margin-bottom: 8px;
+      transition: 0.3s;
+      font-size: 15px;
+      border-radius: 5px;
+    }
+
+    .nav-menu a i, 
+    .nav-menu a:focus i {
+      font-size: 24px;
+      padding-right: 8px;
+      color: var(--primary-color);
+    }
+
+    .nav-menu a:hover, 
+    .nav-menu .active, 
+    .nav-menu .active:focus, 
+    .nav-menu li:hover > a {
+      text-decoration: none;
+      color: var(--text-light);
+      background: rgba(123, 104, 238, 0.1);
+    }
+
+    .nav-menu a:hover i, 
+    .nav-menu .active i, 
+    .nav-menu .active:focus i, 
+    .nav-menu li:hover > a i {
+      color: var(--accent-color);
+    }
+
+    /* Mobile Navigation */
+    .mobile-nav-toggle {
+      position: fixed;
+      right: 15px;
+      top: 15px;
+      z-index: 9998;
+      border: 0;
+      font-size: 24px;
+      transition: all 0.4s;
+      outline: none !important;
+      background-color: var(--primary-color);
+      color: var(--text-light);
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+
+    /* Main Content */
+    #main {
+      margin-left: 280px;
+    }
+
+    section {
+      padding: 60px 0;
+      overflow: hidden;
+    }
+
+    .section-bg {
+      background: var(--medium-bg);
+    }
+
+    .section-title {
+      padding-bottom: 30px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      position: relative;
+      color: var(--accent-color);
+    }
+
+    .section-title h2::after {
+      content: "";
+      position: absolute;
+      display: block;
+      width: 50px;
+      height: 3px;
+      background: var(--primary-color);
+      bottom: 0;
+      left: 0;
+    }
+
+    .section-title p {
+      margin-bottom: 0;
+      color: var(--text-muted);
+    }
+
+    /* Projects Section */
+    .project-card {
+      transition: all 0.3s ease-in-out;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 30px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      position: relative;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(123, 104, 238, 0.2);
+    }
+
+    .project-card img {
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.3s ease;
+      filter: grayscale(30%);
+    }
+
+    .project-card:hover img {
+      transform: scale(1.05);
+      filter: grayscale(0%);
+    }
+
+    .project-card .card-body {
+      padding: 25px;
+    }
+
+    .project-card .card-title {
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--text-light);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 15px;
+    }
+
+    .badge {
+      font-weight: 500;
+      padding: 6px 10px;
+      margin-right: 5px;
+      margin-bottom: 5px;
+      border-radius: 4px;
+    }
+
+    .project-card ul {
+      padding-left: 20px;
+      color: var(--text-muted);
+    }
+
+    .project-card ul li {
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .project-card ul li::before {
+      content: "→";
+      color: var(--accent-color);
+      font-weight: bold;
+      display: inline-block;
+      width: 1em;
+      margin-left: -1em;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      padding: 8px 20px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #6a5acd;
+      border-color: #6a5acd;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(123, 104, 238, 0.3);
+    }
+
+    .btn-view-github {
+      background-color: var(--light-bg);
+      color: white;
+    }
+
+    .btn-view-github:hover {
+      background-color: #3a3a3a;
+      color: white;
+    }
+
+    .btn-view-demo {
+      background-color: var(--success-color);
+      color: var(--dark-bg);
+      font-weight: 500;
+    }
+
+    .btn-view-demo:hover {
+      background-color: #00c853;
+      color: var(--dark-bg);
+    }
+
+    /* Footer */
+    #footer {
+      padding: 15px;
+      color: var(--text-light);
+      font-size: 14px;
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      z-index: 9999;
+      background: var(--secondary-color);
+      text-align: center;
+    }
+
+    #footer .credits {
+      padding-top: 5px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Back to top button */
+    .back-to-top {
+      position: fixed;
+      visibility: hidden;
+      opacity: 0;
+      right: 15px;
+      bottom: 15px;
+      z-index: 996;
+      background: var(--primary-color);
+      width: 40px;
+      height: 40px;
+      border-radius: 50px;
+      transition: all 0.4s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-to-top i {
+      font-size: 28px;
+      color: var(--text-light);
+      line-height: 0;
+    }
+
+    .back-to-top:hover {
+      background: var(--accent-color);
+      color: var(--dark-bg);
+      transform: scale(1.1);
+    }
+
+    .back-to-top.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* Project Images */
+    .project-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 0;
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+    }
+
+    /* Project Tech Tags */
+    .tech-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 20px;
+      color: white;
+      background: rgba(123, 104, 238, 0.2);
+      border: 1px solid var(--primary-color);
+      transition: all 0.3s;
+    }
+
+    .tech-tag:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(123, 104, 238, 0.2);
+    }
+
+    .tag-cpp { background-color: rgba(0, 77, 153, 0.2); border-color: #004d99; }
+    .tag-java { background-color: rgba(225, 30, 40, 0.2); border-color: #e11e28; }
+    .tag-python { background-color: rgba(55, 118, 171, 0.2); border-color: #3776AB; }
+    .tag-javascript { background-color: rgba(240, 219, 79, 0.2); border-color: #f0db4f; color: #323330; }
+    .tag-html { background-color: rgba(227, 79, 38, 0.2); border-color: #E34F26; }
+    .tag-css { background-color: rgba(21, 114, 182, 0.2); border-color: #1572B6; }
+    .tag-flask { background-color: rgba(0, 0, 0, 0.2); border-color: #000000; }
+    .tag-spring { background-color: rgba(109, 179, 63, 0.2); border-color: #6DB33F; }
+    .tag-ml { background-color: rgba(83, 109, 254, 0.2); border-color: #536DFE; }
+    .tag-email { background-color: rgba(234, 67, 53, 0.2); border-color: #ea4335; }
+    .tag-scheduler { background-color: rgba(255, 193, 7, 0.2); border-color: #ffc107; color: #212529; }
+
+    /* Project Statistics */
+    .project-stats {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+      margin-bottom: 20px;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      background: rgba(123, 104, 238, 0.1);
+      padding: 5px 12px;
+      border-radius: 4px;
+    }
+
+    .stat-item i {
+      margin-right: 5px;
+      color: var(--primary-color);
+    }
+
+    /* Animated elements */
+    .code-animation {
+      position: relative;
+      display: inline-block;
+    }
+
+    .code-animation::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--accent-color);
+      transform: scaleX(0);
+      transform-origin: bottom right;
+      transition: transform 0.3s;
+    }
+
+    .code-animation:hover::after {
+      transform-origin: bottom left;
+      transform: scaleX(1);
+    }
+
+    .highlight {
+      color: var(--accent-color);
+    }
+
+    .text-gradient {
+      background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Terminal style section */
+    .terminal {
+      background-color: var(--light-bg);
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 20px;
+      font-family: "Fira Code", monospace;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .terminal-circle {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    .circle-red { background-color: var(--danger-color); }
+    .circle-yellow { background-color: var(--warning-color); }
+    .circle-green { background-color: var(--success-color); }
+
+    .terminal-title {
+      margin-left: 10px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .terminal-line {
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+    }
+
+    .terminal-prompt {
+      color: var(--accent-color);
+      margin-right: 8px;
+    }
+
+    .terminal-command {
+      color: var(--text-light);
+    }
+
+    .terminal-output {
+      color: var(--text-muted);
+      padding-left: 20px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    /* Futuristic circuit board pattern */
+    .circuit-pattern {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath fill='none' stroke='%237b68ee' stroke-width='0.5' d='M10,10L90,10L90,90L10,90Z M30,30L30,70L70,70L70,30Z M50,10L50,30M90,50L70,50M50,70L50,90M30,50L10,50'/%3E%3Ccircle cx='50' cy='10' r='2' fill='%2300e676'/%3E%3Ccircle cx='90' cy='50' r='2' fill='%2300e676'/%3E%3Ccircle cx='50' cy='90' r='2' fill='%2300e676'/%3E%3Ccircle cx='10' cy='50' r='2' fill='%2300e676'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      opacity: 0.03;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 1199px) {
+      #header {
+        left: -280px;
+      }
+      #main {
+        margin-left: 0;
+      }
+      #footer {
+        position: static;
+        width: auto;
+        padding: 20px 15px;
+      }
+      .mobile-nav-active #header {
+        left: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .project-img {
+        height: 200px;
+        border-radius: 10px 10px 0 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="circuit-pattern"></div>
+
+  <!-- ======= Mobile nav toggle button ======= -->
+  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+
+  <!-- ======= Header ======= -->
+  <header id="header">
+    <div class="d-flex flex-column">
+
+      <div class="profile">
+        <img src="https://media.licdn.com/dms/image/v2/D5603AQHDhM0p1Yizww/profile-displayphoto-shrink_800_800/B56ZTEa_GGHwAk-/0/1738462197367?e=1760572800&v=beta&t=W6yiP7bF-ibNlVrWAaZWY4bZCHL5vVUUkNjyn9-0IyA" alt="Ansuman Mohapatra" class="img-fluid">
+        <h1 class="text-light"><a href="index.html">Ansuman Mohapatra</a></h1>
+        <div class="social-links mt-3 text-center">
+          <a href="https://github.com/Ansuman" target="_blank" class="github"><i class="bi bi-github"></i></a>
+          <a href="https://www.linkedin.com/Ansuman" target="_blank" class="linkedin"><i class="bi bi-linkedin"></i></a>
+          <a href="mailto:mohapatraansuman99@gmail.com" class="email"><i class="bi bi-envelope"></i></a>
+        </div>
+      </div>
+
+      <nav id="navbar" class="nav-menu navbar">
+        <ul>
+          <li><a href="index.html"><i class="bi bi-house"></i><span>Home</span></a></li>
+          <li><a href="resume.html"><i class="bi bi-file-earmark-text"></i><span>Resume</span></a></li>
+          <li><a href="portfolio.html" class="active"><i class="bi bi-code-slash"></i><span>Projects</span></a></li>
+          <li><a href="competitive.html"><i class="bi bi-trophy"></i><span>Competitive</span></a></li>
+          <li><a href="contact.html"><i class="bi bi-envelope"></i><span>Contact</span></a></li>
+        </ul>
+      </nav><!-- .nav-menu -->
+    </div>
+  </header><!-- End Header -->
+
+  <main id="main">
+    <!-- ======= Projects Section ======= -->
+    <section id="projects" class="projects section-bg py-5">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Projects <span class="code-font">&lt;/&gt;</span></h2>
+          <p>Showcasing my technical skills through real-world applications with a focus on full-stack development and machine learning.</p>
+        </div>
+
+        <div class="terminal mb-4">
+          <div class="terminal-header">
+            <div class="terminal-circle circle-red"></div>
+            <div class="terminal-circle circle-yellow"></div>
+            <div class="terminal-circle circle-green"></div>
+            <div class="terminal-title">ansuman@developer:~/projects$</div>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-prompt">$</span>
+            <span class="terminal-command">ls -la ./projects | grep -i "featured"</span>
+          </div>
+          <div class="terminal-output">
+            drwxr-xr-x  2 ansuman dev   4096 Apr 28 21:35 <span class="highlight">chrome-extension</span><br>
+            drwxr-xr-x  2 ansuman dev   4096 Apr 28 21:36 <span class="highlight">house-price-prediction</span><br>
+            drwxr-xr-x  2 ansuman dev   4096 Apr 28 21:37 <span class="highlight">task-mailer</span><br>
+            drwxr-xr-x  2 ansuman dev   4096 Apr 28 21:38 <span class="highlight">accenture-rest-api</span>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-prompt">$</span>
+            <span class="terminal-command">cat ./projects/README.md</span>
+          </div>
+          <div class="terminal-output">
+            # Ansuman's Project Portfolio<br>
+            Welcome to my project showcase. These projects demonstrate my abilities in web development,<br>
+            machine learning, and API development. Feel free to explore the code and live demos.
+          </div>
+        </div>
+
+        <!-- Project 1: Chrome Extension -->
+        <div class="project-card mb-5">
+          <div class="row g-0">
+            <div class="col-md-4">
+              <img src="https://images.unsplash.com/photo-1591343395902-1adcb454c4e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Chrome Extension" class="project-img">
+            </div>
+            <div class="col-md-8">
+              <div class="card-body p-4">
+                <h3 class="card-title code-font">
+                  <i class="bi bi-puzzle me-2 text-gradient"></i>
+                  Chrome Productivity Extension
+                </h3>
+                <div class="mb-3">
+                  <span class="tech-tag tag-html"><i class="bi bi-filetype-html me-1"></i>HTML</span>
+                  <span class="tech-tag tag-css"><i class="bi bi-filetype-css me-1"></i>CSS</span>
+                  <span class="tech-tag tag-javascript"><i class="bi bi-filetype-js me-1"></i>JavaScript</span>
+                </div>
+                
+                <div class="project-stats">
+                  <div class="stat-item">
+                    <i class="bi bi-calendar-event"></i>
+                    <span>Dec 2024 - Jan 2025</span>
+                  </div>
+                  <div class="stat-item">
+                    <i class="bi bi-person"></i>
+                    <span>Solo Project</span>
+                  </div>
+                </div>
+                
+                <div class="card-text">
+                  <p>A Chrome extension designed to enhance productivity by blocking access to social media websites during designated study sessions.</p>
+                  
+                  <h5 class="mt-4 mb-2 fw-bold text-gradient">Features</h5>
+                  <ul>
+                    <li>Configurable website blocking with customizable blacklist</li>
+                    <li>Timed study sessions with Pomodoro technique integration</li>
+                    <li>Motivational quotes and statistics to encourage focus</li>
+                    <li>Automatic syncing of settings across devices</li>
+                    <li>Bypass protection to prevent easy disabling during study time</li>
+                  </ul>
+                  
+                  <h5 class="mt-4 mb-2 fw-bold text-gradient">Technical Highlights</h5>
+                  <ul>
+                    <li>Built with vanilla JavaScript for lightweight performance</li>
+                    <li>Chrome Extension API for tab and website management</li>
+                    <li>Local storage for preserving user settings</li>
+                    <li>Custom CSS animations for intuitive user experience</li>
+                    <li>Responsive design working across all screen sizes</li>
+                  </ul>
+                </div>
+                
+                <div class="mt-4">
+                  <a href="https://github.com/Ansuman/chrome-productivity-extension" target="_blank" class="btn btn-view-github me-2 mb-2">
+                    <i class="bi bi-github me-1"></i> View Code
+                  </a>
+                  <a href="#" class="btn btn-view-demo mb-2">
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Chrome Store
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: House Price Prediction Model -->
+        <div class="project-card mb-5">
+          <div class="row g-0">
+            <div class="col-md-4">
+              <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="House Price Prediction Model" class="project-img">
+            </div>
+            <div class="col-md-8">
+              <div class="card-body p-4">
+                <h3 class="card-title code-font">
+                  <i class="bi bi-graph-up me-2 text-gradient"></i>
+                  House Price Prediction Model
+                </h3>
+                <div class="mb-3">
+                  <span class="tech-tag tag-python"><i class="bi bi-filetype-py me-1"></i>Python</span>
+                  <span class="tech-tag tag-flask"><i class="bi bi-server me-1"></i>Flask</span>
+                  <span class="tech-tag tag-ml"><i class="bi bi-graph-up me-1"></i>ML</span>
+                </div>
+                
+                <div class="project-stats">
+                  <div class="stat-item">
+                    <i class="bi bi-calendar-event"></i>
+                    <span>March 2025</span>
+                  </div>
+                  <div class="stat-item">
+                    <i class="bi bi-graph-up"></i>
+                    <span>89% Prediction Accuracy</span>
+                  </div>
+                </div>
+                
+                <div class="card-text">
+                  <p>A machine learning model that accurately predicts house prices based on multiple features, deployed as a user-friendly web application.</p>
+                  
+                  <h5 class="mt-4 mb-2 fw-bold text-gradient">Features</h5>
+                  <ul>
+                    <li>Interactive web interface for inputting house criteria</li>
+                    <li>Real-time price predictions with confidence intervals</li>
+                    <li>Support for multiple features including location, size, bedrooms, amenities</li>
+                    <li>Visualization of influential factors affecting price</li>
+                    <li>Historical trend analysis for selected neighborhoods</li>
+                  </ul>
+                  
+                  <h5 class="mt-4 mb-2 fw-bold text-gradient">Technical Highlights</h5>
+                  <ul>
+                    <li>Regression algorithms including Random Forest and Gradient Boosting</li>
+                    <li>Feature engineering to extract maximum predictive power</li>
+                    <li>Flask web application with RESTful API endpoints</li>
+                    <li>Cross-validation and hyperparameter tuning for model optimization</li>
+                    <li>Data visualization with Matplotlib and Plotly</li>
+                    <li>Deployed with Docker for easy scaling and maintenance</li>
+                  </ul>
+                </div>
+                
+                <div class="mt-4">
+                  <a href="https://github.com/Ansuman/house-price-prediction" target="_blank" class="btn btn-view-github me-2 mb-2">
+                    <i class="bi bi-github me-1"></i> View Code
+                  </a>
+                  <a href="#" class="btn btn-view-demo mb-2">
+                    <i class="bi bi-display me-1"></i> Live Demo
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Task Mailer -->
+        <div class="project-card mb-5">
+          <div class="row g-0">
+            <div class="col-md-4">
+              <img src="https://images.unsplash.com/photo-1563674387838-a753cbf0fb34?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Task Mailer Application" class="project-img">
+            </div>
+            <div class="col-md-8">
+              <div class="card-body p-4">
+                <h3 class="card-title code-font">
+                  <i class="bi bi-envelope me-2 text-gradient"></i>
+                  Task Mailer Application
+                </h3>
+                <div class="mb-3">
+                  <span class="tech-tag tag-python"><i class="bi bi-filetype-py me-1"></i>Python</span>
+                  <span class="tech-tag tag-flask"><i class="bi bi-server me-1"></i>Flask</span>
+                  <span class="tech-tag tag-email"><i class="bi bi-envelope me-1"></i>Email</span>
+                  <span class="tech-tag tag-scheduler"><i class="bi bi-calendar-check me-1"></i>Scheduler</span>
+                </div>
+                
+                <div class="project-stats">
+                  <div class="stat-item">
+                    <i class="bi bi-calendar-event"></i>
+                    <span>April 2025</span>
+                  </div>
+                  <div class="stat-item">
+                    <i class="bi bi-envelope-check"></i>
+                    <span>Task Automation</span>
+                  </div>
+                </div>
+                
+                <div class="card-text">
+                  <p>A Flask-based web application that automatically sends reminder emails to users when pending tasks are detected in their to-do list.</p>
+                  
+                  <h5 class="mt-4 mb-2 fw-bold text-gradient">Features</h5>
+                  <ul>
+                    <li>User authentication and personalized task management</li>
+                    <li>Customizable email templates with dynamic content</li>
+                    <li>Scheduled reminders with configurable frequency</li>
+                    <li>Priority-based notification system</li>
+                    <li>Task categorization and filtering</li>
+                    <li>Analytics dashboard for task completion metrics</li>
+                  </ul>
+                  
+                  <h5 class="mt-4 mb-2 fw-bold text-gradient">Technical Highlights</h5>
+                  <ul>
+                    <li>Flask framework with SQLAlchemy for database operations</li>
+                    <li>APScheduler for task scheduling and cron jobs</li>
+                    <li>SMTP integration for email delivery with HTML templates</li>
+                    <li>JWT-based authentication for secure access</li>
+                    <li>RESTful API design for potential mobile integration</li>
+                    <li>Bootstrap 5 for responsive frontend design</li>
+                  </ul>
+                </div>
+                
+                <div class="mt-4">
+                  <a href="https://github.com/Ansuman/task-mailer" target="_blank" class="btn btn-view-github me-2 mb-2">
+                    <i class="bi bi-github me-1"></i> View Code
+                  </a>
+                  <a href="#" class="btn btn-view-demo mb-2">
+                    <i class="bi bi-display me-1"></i> Live Demo
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4: Accenture REST API -->
+        <div class="project-card">
+          <div class="row g-0">
+            <div class="col-md-4">
+              <img src="https://images.unsplash.com/photo-1623282033815-40b05d96c903?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Accenture Vendor Management API" class="project-img">
+            </div>
+            <div class="col-md-8">
+              <div class="card-body p-4">
+                <h3 class="card-title code-font">
+                  <i class="bi bi-database me-2 text-gradient"></i>
+                  Vendor Management REST API
+                </h3>
+                <div class="mb-3">
+                  <span class="tech-tag tag-java"><i class="bi bi-filetype-java me-1"></i>Java</span>
+                  <span class="tech-tag tag-spring"><i class="bi bi-gear me-1"></i>Spring Boot</span>
+                  <span class="tech-tag tag-spring"><i class="bi bi-database me-1"></i>JPA</span>
+                </div>
+                
+                <div class="project-stats">
+                  <div class="stat-item">
+                    <i class="bi bi-calendar-event"></i>
+                    <span>May - July 2025</span>
+                  </div>
+                  <div class="stat-item">
+                    <i class="bi bi-building"></i>
+                    <span>Accenture Internship</span>
+                  </div>
+                </div>
+                
+                <div class="card-text">
+                  <p>Developed a comprehensive REST API using Spring Boot and Spring Data JPA to manage vendor details during my internship at Accenture.</p>
+                  
+                  <h5 class="mt-4 mb-2 fw-bold text-gradient">Features</h5>
+                  <ul>
+                    <li>Complete CRUD operations for vendor management</li>
+                    <li>Vendor classification and performance metrics</li>
+                    <li>Integration with procurement and payment systems</li>
+                    <li>Role-based authorization for different user levels</li>
+                    <li>Audit logging for compliance requirements</li>
+                    <li>Comprehensive API documentation with Swagger</li>
+                  </ul>
+                  
+                  <h5 class="mt-4 mb-2 fw-bold text-gradient">Technical Highlights</h5>
+                  <ul>
+                    <li>Spring Boot framework with modular architecture</li>
+                    <li>Spring Data JPA for efficient database interactions</li>
+                    <li>RESTful design principles with proper HTTP methods</li>
+                    <li>Exception handling with custom error responses</li>
+                    <li>Unit and integration testing with JUnit and Mockito</li>
+                    <li>Swagger UI for interactive API documentation</li>
+                    <li>Git version control and Agile development methodology</li>
+                  </ul>
+                </div>
+                
+                <div class="mt-4">
+                  <a href="https://github.com/Ansuman/vendor-management-api" target="_blank" class="btn btn-view-github me-2 mb-2">
+                    <i class="bi bi-github me-1"></i> View Code
+                  </a>
+                  <a href="#" class="btn btn-view-demo mb-2">
+                    <i class="bi bi-display me-1"></i> API Docs
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End Projects Section -->
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <div class="container">
+      <div class="credits text-center">
+        <p class="mb-0">
+          &copy; 2025 Ansuman Mohapatra<br>
+          <small class="text-muted">Computer Science Student &amp; Competitive Programmer</small>
+        </p>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Embedded JavaScript -->
+  <script>
+    // Mobile Navigation Toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
+      const body = document.querySelector('body');
+      const header = document.getElementById('header');
+      const main = document.getElementById('main');
+      const footer = document.getElementById('footer');
+
+      if (mobileNavToggle) {
+        mobileNavToggle.addEventListener('click', function() {
+          body.classList.toggle('mobile-nav-active');
+          
+          if (body.classList.contains('mobile-nav-active')) {
+            header.style.left = '0';
+            mobileNavToggle.classList.remove('bi-list');
+            mobileNavToggle.classList.add('bi-x');
+          } else {
+            header.style.left = '-280px';
+            mobileNavToggle.classList.remove('bi-x');
+            mobileNavToggle.classList.add('bi-list');
+          }
+        });
+      }
+
+      // Back to top button
+      const backToTop = document.querySelector('.back-to-top');
+      
+      function toggleBackToTopButton() {
+        if (window.scrollY > 100) {
+          backToTop.classList.add('active');
+        } else {
+          backToTop.classList.remove('active');
+        }
+      }
+
+      window.addEventListener('load', toggleBackToTopButton);
+      document.addEventListener('scroll', toggleBackToTopButton);
+
+      // Smooth scroll for the back to top button
+      if (backToTop) {
+        backToTop.addEventListener('click', function(e) {
+          e.preventDefault();
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+        });
+      }
+
+      // Project cards animation on scroll
+      const projectCards = document.querySelectorAll('.project-card');
+      
+      function checkVisibility() {
+        projectCards.forEach(card => {
+          const rect = card.getBoundingClientRect();
+          const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+          
+          if (rect.top <= windowHeight * 0.75) {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }
+        });
+      }
+      
+      // Initialize styles
+      projectCards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      });
+      
+      // Check visibility on load and scroll
+      window.addEventListener('load', checkVisibility);
+      window.addEventListener('scroll', checkVisibility);
+    });
+  </script>
+</body>
+
+</html>

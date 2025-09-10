@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Resume | Ansuman Mohapatra</title>
+  <meta content="Ansuman Mohapatra - Computer Science Student and Competitive Programmer" name="description">
+  <meta content="competitive programming, developer, resume, portfolio" name="keywords">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Boxicons -->
+  <link href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet">
+
+  <style>
+    /* Custom CSS with improved color scheme */
+    :root {
+      --primary-color: #0e6e8a; /* Deep teal */
+      --secondary-color: #3291ba; /* Medium teal */
+      --accent-color: #76c7f5; /* Light blue */
+      --dark-color: #2b2b2b; /* Dark gray */
+      --light-color: #f5f5f5; /* Light gray */
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: "Open Sans", sans-serif;
+      color: var(--dark-color);
+      background-color: #f8f9fa;
+    }
+    
+    h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+      font-family: "Raleway", sans-serif;
+    }
+
+    a {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--secondary-color);
+      text-decoration: none;
+    }
+
+    #header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 300px;
+      transition: all ease-in-out 0.5s;
+      z-index: 9997;
+      padding: 0 15px;
+      background: #0a192f; /* Dark blue */
+      overflow-y: auto;
+    }
+
+    .profile {
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .profile img {
+      margin: 15px auto;
+      display: block;
+      width: 120px;
+      border: 8px solid #172a45;
+      border-radius: 50%;
+    }
+
+    .profile h1 {
+      font-size: 24px;
+      margin: 0;
+      padding: 0;
+      font-weight: 600;
+      text-align: center;
+      color: #fff;
+    }
+
+    .profile .social-links a {
+      font-size: 18px;
+      display: inline-block;
+      background: #172a45;
+      color: #fff;
+      line-height: 1;
+      padding: 8px 0;
+      margin-right: 4px;
+      border-radius: 50%;
+      text-align: center;
+      width: 36px;
+      height: 36px;
+      transition: 0.3s;
+    }
+
+    .profile .social-links a:hover {
+      background: var(--accent-color);
+      color: #0a192f;
+      text-decoration: none;
+    }
+
+    .nav-menu {
+      padding: 30px 0 0 0;
+    }
+
+    .nav-menu * {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-menu > ul > li {
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-menu a, .nav-menu a:focus {
+      display: flex;
+      align-items: center;
+      color: #a8a9b4;
+      padding: 12px 15px;
+      margin-bottom: 8px;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .nav-menu a i, .nav-menu a:focus i {
+      font-size: 24px;
+      padding-right: 8px;
+      color: #6f7180;
+    }
+
+    .nav-menu a:hover, .nav-menu .active, .nav-menu .active:focus, .nav-menu li:hover > a {
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .nav-menu a:hover i, .nav-menu .active i, .nav-menu .active:focus i, .nav-menu li:hover > a i {
+      color: var(--accent-color);
+    }
+
+    .mobile-nav-toggle {
+      position: fixed;
+      right: 15px;
+      top: 15px;
+      z-index: 9998;
+      border: 0;
+      font-size: 24px;
+      transition: all 0.4s;
+      outline: none !important;
+      background-color: var(--primary-color);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+
+    #main {
+      margin-left: 300px;
+    }
+
+    .section-bg {
+      background-color: #e6f2f5; /* Light blue-ish background */
+    }
+
+    .section-title {
+      padding-bottom: 30px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      position: relative;
+      color: var(--primary-color);
+    }
+
+    .section-title h2::after {
+      content: "";
+      position: absolute;
+      display: block;
+      width: 50px;
+      height: 3px;
+      background: var(--accent-color);
+      bottom: 0;
+      left: 0;
+    }
+
+    .section-title p {
+      margin-bottom: 0;
+    }
+
+    .resume .resume-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+    }
+
+    .resume .resume-item {
+      padding: 0 0 20px 20px;
+      margin-top: -2px;
+      border-left: 2px solid var(--secondary-color);
+      position: relative;
+    }
+
+    .resume .resume-item h4 {
+      line-height: 18px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+    }
+
+    .resume .resume-item h5 {
+      font-size: 16px;
+      background: #e4edf9;
+      padding: 5px 15px;
+      display: inline-block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--secondary-color);
+      border-radius: 4px;
+    }
+
+    .resume .resume-item ul {
+      padding-left: 20px;
+    }
+
+    .resume .resume-item ul li {
+      padding-bottom: 10px;
+    }
+
+    .resume .resume-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .resume .resume-item::before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50px;
+      left: -9px;
+      top: 0;
+      background: #fff;
+      border: 2px solid var(--accent-color);
+    }
+
+    .portfolio #portfolio-flters {
+      list-style: none;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .portfolio #portfolio-flters li {
+      cursor: pointer;
+      margin: 0 10px 10px 10px;
+      transition: all 0.3s ease-in-out;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--dark-color);
+      background: #f7f8f9;
+    }
+
+    .portfolio #portfolio-flters li:hover, .portfolio #portfolio-flters li.filter-active {
+      color: #fff;
+      background: var(--primary-color);
+    }
+
+    .portfolio .portfolio-item {
+      margin-bottom: 30px;
+    }
+
+    .portfolio .portfolio-wrap {
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      background: #fff;
+      box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+    }
+
+    .portfolio .portfolio-wrap img {
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    .portfolio .portfolio-wrap:hover img {
+      transform: scale(1.1);
+    }
+
+    .work-box {
+      margin-bottom: 30px;
+      background-color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      height: 100%;
+    }
+
+    .work-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .work-img {
+      overflow: hidden;
+      height: 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f8f9fa;
+    }
+
+    .work-img img {
+      transition: all 1s;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .work-content {
+      padding: 1.5rem;
+    }
+
+    .w-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--primary-color);
+    }
+
+    .w-more {
+      font-size: 0.85rem;
+      color: #777;
+      margin-bottom: 1rem;
+    }
+
+    .w-like {
+      font-size: 1.2rem;
+      text-align: right;
+    }
+
+    .w-like a {
+      color: var(--primary-color);
+    }
+
+    .services .icon-box {
+      margin-bottom: 20px;
+      padding: 30px;
+      border-radius: 8px;
+      background-color: #fff;
+      box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+      height: 100%;
+    }
+
+    .services .icon-box:hover {
+      box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.15);
+      transform: translateY(-5px);
+    }
+
+    .services .icon {
+      width: 64px;
+      height: 64px;
+      background: #f2f3f5;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      border: 2px solid var(--accent-color);
+    }
+
+    .services .icon i {
+      font-size: 28px;
+    }
+
+    .services .title {
+      font-weight: 700;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .services .title a {
+      color: var(--primary-color);
+    }
+
+    .services .description {
+      line-height: 24px;
+      font-size: 14px;
+    }
+
+    .back-to-top {
+      position: fixed;
+      visibility: hidden;
+      opacity: 0;
+      right: 15px;
+      bottom: 15px;
+      z-index: 996;
+      background: var(--primary-color);
+      width: 40px;
+      height: 40px;
+      border-radius: 50px;
+      transition: all 0.4s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-to-top i {
+      font-size: 28px;
+      color: #fff;
+      line-height: 0;
+    }
+
+    .back-to-top:hover {
+      background: var(--secondary-color);
+      color: #fff;
+    }
+
+    .back-to-top.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    footer {
+      padding: 30px 0;
+      background-color: #f2f3f5;
+      color: var(--dark-color);
+      text-align: center;
+    }
+
+    .css-button {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 5px;
+      font-size: 16px;
+      margin-top: 20px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .css-button:hover {
+      background-color: var(--secondary-color);
+      transform: translateY(-3px);
+    }
+
+    .submenu {
+      display: none;
+      padding-left: 20px;
+    }
+
+    .submenu.open {
+      display: block;
+    }
+
+    .cert-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+
+    @media (max-width: 991px) {
+      #header {
+        width: 300px;
+        left: -300px;
+      }
+      #main {
+        margin-left: 0;
+      }
+      .mobile-nav-active #header {
+        left: 0;
+      }
+      .mobile-nav-active #main {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======= Mobile nav toggle button ======= -->
+  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+
+  <!-- ======= Header ======= -->
+  <header id="header">
+    <div class="d-flex flex-column">
+
+      <div class="profile">
+        <img src="https://media.licdn.com/dms/image/v2/D5603AQHDhM0p1Yizww/profile-displayphoto-shrink_800_800/B56ZTEa_GGHwAk-/0/1738462197367?e=1760572800&v=beta&t=W6yiP7bF-ibNlVrWAaZWY4bZCHL5vVUUkNjyn9-0IyA" alt="Ansuman Mohapatra" class="img-fluid rounded-circle">
+        <h1>Ansuman Mohapatra</h1>
+        <div class="social-links mt-3">
+          <a href="https://github.com/Ansuman" target="_blank"><i class="bi bi-github"></i></a>
+          <a href="https://www.linkedin.com/in/Ansuman/" target="_blank"><i class="bi bi-linkedin"></i></a>
+          <a href="mailto:mohapatraansuman99@gmail.com"><i class="bi bi-envelope"></i></a>
+        </div>
+      </div>
+
+      <nav id="navbar" class="nav-menu navbar">
+        <ul>
+          <li><a href="index.html"><i class="bi bi-house"></i><span>Home</span></a></li>
+          <li><a href="#resume" class="nav-link scrollto active"><i class="bi bi-file-earmark-text"></i> <span>Summary</span></a></li>     
+          <li><a href="#experience" class="nav-link scrollto"><i class="bi bi-briefcase"></i> <span>Experience</span></a></li>
+          <li><a href="#projects" class="nav-link scrollto"><i class="bi bi-code-square"></i> <span>Projects</span></a></li>
+          <li><a href="#skills" class="nav-link scrollto"><i class="bi bi-tools"></i> <span>Skills</span></a></li>
+          <li><a href="#coding-profiles" class="nav-link scrollto"><i class="bi bi-laptop"></i> <span>Coding Profiles</span></a></li>
+          <li><a href="#achievements" class="nav-link scrollto"><i class="bi bi-trophy"></i> <span>Achievements</span></a></li>
+        </ul>
+      </nav><!-- .nav-menu -->
+    </div>
+  </header><!-- End Header -->
+
+  <main id="main">
+
+    <!-- ======= Resume Section ======= -->
+    <section id="resume" class="resume">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Resume</h2>
+          <p>Computer Science student with a focus on competitive programming and software development.</p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-6" data-aos="fade-up">
+            <h3 class="resume-title">Summary</h3>
+            <div class="resume-item pb-0">
+              <h4>Ansuman Mohapatra</h4>
+              <ul>
+                <li>Bhubaneswar, Odisha</li>
+                <li><a href="mailto:mohapatraansuman99@gmail.com">mohapatraansuman99@gmail.com</a></li>
+                <li>+91 7848003474</li>
+              </ul>
+            </div>
+
+            <h3 class="resume-title">Education</h3>
+            <div class="resume-item">
+              <h4>B-Tech in Computer Science and Engineering</h4>
+              <h5>October 2022 – May 2026</h5>
+              <p><em>C.V Raman Global University, Bhubaneswar, Odisha</em></p>
+            </div>
+
+            <h3 class="resume-title">Coding Profiles</h3>
+            <div class="resume-item">
+              <ul>
+                <li>LeetCode (Solved 500+ problems)</li>
+                <li>Codeforces (Green zone, 1200+ rating)</li>
+                <li>CodeChef (Regular participant in contests)</li>
+                <li>Certified Red Team Analyst</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <h3 class="resume-title">Professional Experience</h3>
+            <div class="resume-item" id="experience">
+              <h4>A.S.E Intern</h4>
+              <h5>May 2025 - July 2025</h5>
+              <p><em>Accenture, Bangalore (Onsite)</em></p>
+              <ul>
+                <li>Developed a REST API using Spring Boot and Spring Data J.P.A to manipulate vendor details.</li>
+                <li>Documented APIs using Swagger for team collaboration.</li>
+                <li>Gained experience with Git, Agile development, and unit testing.</li>
+              </ul>
+            </div>
+
+            <h3 class="resume-title">Extracurricular</h3>
+            <div class="resume-item">
+              <h4>Head Organizer - Competitive Coding Club</h4>
+              <h5>April 2024 - April 2025</h5>
+              <p><em>Google Developer Student Club</em></p>
+              <ul>
+                <li>Led the Competitive Coding Club, managing a team and organizing diverse coding events, including online and offline contests.</li>
+                <li>Taught Data Structures and Algorithms in C++ to over 900 students.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- End Resume Section -->
+
+    <!-- ======= Projects Section ======= -->
+    <section id="projects" class="portfolio section-bg">
+      <div class="container">
+        <div class="section-title">
+          <h2>Projects</h2>
+          <p>A showcase of my technical skills and problem-solving abilities through various projects.</p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="work-box h-100">
+              <div class="work-content">
+                <div class="row">
+                  <div class="col">
+                    <h2 class="w-title">Chrome Extension</h2>
+                    <div class="w-more">
+                      <span class="w-ctegory">HTML, CSS, JavaScript</span> / <span class="w-date">Dec 2024 - Jan 2025</span>
+                    </div>
+                    <ul class="mt-3">
+                      <li>Developed a Chrome extension using JavaScript to enhance productivity by blocking access to social media websites during study sessions.</li>
+                      <li>Implemented features to customize block duration and website selection.</li>
+                      <li>Created an intuitive user interface for easy configuration.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="work-box h-100">
+              <div class="work-content">
+                <div class="row">
+                  <div class="col">
+                    <h2 class="w-title">House Price Prediction Model</h2>
+                    <div class="w-more">
+                      <span class="w-ctegory">Python3, Flask, Machine Learning</span> / <span class="w-date">March 2025</span>
+                    </div>
+                    <ul class="mt-3">
+                      <li>Built a machine learning model that predicts house prices based on various features and criteria.</li>
+                      <li>Integrated the model with a Flask web application for user-friendly interface.</li>
+                      <li>Users can input house features and get real-time price predictions.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="work-box h-100">
+              <div class="work-content">
+                <div class="row">
+                  <div class="col">
+                    <h2 class="w-title">Task Mailer</h2>
+                    <div class="w-more">
+                      <span class="w-ctegory">Python3, Flask, Email Automation</span> / <span class="w-date">April 2025</span>
+                    </div>
+                    <ul class="mt-3">
+                      <li>Developed a Flask-based web application that automatically sends reminder emails to users for pending tasks.</li>
+                      <li>Integrated scheduling logic using APScheduler to check task status at defined intervals.</li>
+                      <li>Implemented email notification system using SMTP to alert users about upcoming deadlines.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- End Projects Section -->
+
+    <!-- ======= Skills Section ======= -->
+    <section id="skills" class="services">
+      <div class="container">
+        <div class="section-title">
+          <h2>Technical Skills</h2>
+          <p>Core competencies and technical expertise that enable me to excel in software development and competitive programming.</p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="icon-box h-100">
+              <div class="icon"><i class="bi bi-code-slash"></i></div>
+              <h4 class="title"><a href="">Programming Languages</a></h4>
+              <p class="description">Proficient in C/C++, Java, and SQL with strong problem-solving capabilities.</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="icon-box h-100">
+              <div class="icon"><i class="bi bi-database"></i></div>
+              <h4 class="title"><a href="">Computer Fundamentals</a></h4>
+              <p class="description">Strong understanding of Operating Systems, Object-Oriented Programming, DBMS, and Computer Networks.</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="icon-box h-100">
+              <div class="icon"><i class="bi bi-tools"></i></div>
+              <h4 class="title"><a href="">Developer Tools</a></h4>
+              <p class="description">Experience with Git, VS Code, Visual Studio, PyCharm, IntelliJ, Eclipse, and Linux environments.</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="icon-box h-100">
+              <div class="icon"><i class="bi bi-diagram-3"></i></div>
+              <h4 class="title"><a href="">Data Structures & Algorithms</a></h4>
+              <p class="description">Expert knowledge in implementing efficient algorithms and optimizing solutions for complex problems.</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="icon-box h-100">
+              <div class="icon"><i class="bi bi-globe"></i></div>
+              <h4 class="title"><a href="">Web Development</a></h4>
+              <p class="description">Experience with web technologies including HTML, CSS, JavaScript, and Flask for building web applications.</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="icon-box h-100">
+              <div class="icon"><i class="bi bi-person-check"></i></div>
+              <h4 class="title"><a href="">Soft Skills</a></h4>
+              <p class="description">Analytical thinking, collaboration, result-driven approach, and strong problem-solving abilities.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- End Skills Section -->
+
+    <!-- ======= Coding Profiles Section ======= -->
+    <section id="coding-profiles" class="portfolio section-bg">
+      <div class="container">
+        <div class="section-title">
+          <h2>Coding Profiles</h2>
+          <p>My competitive programming achievements and professional certifications.</p>
+        </div>
+
+        <div class="row" data-aos="fade-up">
+          <div class="col-lg-12 d-flex justify-content-center">
+            <ul id="portfolio-flters">
+              <li data-filter="*" class="filter-active">All</li>
+              <li data-filter=".filter-cp">Competitive Programming</li>
+              <li data-filter=".filter-cert">Certifications</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="row portfolio-container">
+          <div class="col-lg-4 col-md-6 portfolio-item filter-cp mb-4">
+            <div class="work-box h-100">
+              <div class="work-img">
+                <img src="https://leetcode.com/static/images/LeetCode_logo.png" class="cert-img" alt="LeetCode">
+              </div>
+              <div class="work-content">
+                <div class="row">
+                  <div class="col-sm-8">
+                    <h2 class="w-title">LeetCode</h2>
+                    <div class="w-more">
+                      <span>Rank 3653 in Weekly Contest 419</span>
+                    </div>
+                    <p>Solved 500+ problems across various difficulty levels</p>
+                  </div>
+                  <div class="col-sm-4">
+                    <div class="w-like">
+                      <a href="https://leetcode.com/" target="_blank"><i class="bi bi-link-45deg"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 portfolio-item filter-cp mb-4">
+            <div class="work-box h-100">
+              <div class="work-img">
+                <img src="https://cdn.iconscout.com/icon/free/png-256/free-code-forces-3628695-3029920.png" class="cert-img" alt="Codeforces">
+              </div>
+              <div class="work-content">
+                <div class="row">
+                  <div class="col-sm-8">
+                    <h2 class="w-title">Codeforces</h2>
+                    <div class="w-more">
+                      <span>Global Rank 4939 in Educational Round 171</span>
+                    </div>
+                    <p>Green zone rated (1200+)</p>
+                  </div>
+                  <div class="col-sm-4">
+                    <div class="w-like">
+                      <a href="https://codeforces.com/" target="_blank"><i class="bi bi-link-45deg"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 portfolio-item filter-cp mb-4">
+            <div class="work-box h-100">
+              <div class="work-img">
+                <img src="https://www.codechef.com/sites/default/files/uploads/pictures/811b20a47eac52b10c90ab82e0628e21.png" class="cert-img" alt="CodeChef">
+              </div>
+              <div class="work-content">
+                <div class="row">
+                  <div class="col-sm-8">
+                    <h2 class="w-title">CodeChef</h2>
+                    <div class="w-more">
+                      <span>Rank 468 in Starter 150</span>
+                    </div>
+                    <p>Regular participant in contests</p>
+                  </div>
+                  <div class="col-sm-4">
+                    <div class="w-like">
+                      <a href="https://www.codechef.com/" target="_blank"><i class="bi bi-link-45deg"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 portfolio-item filter-cert mb-4">
+            <div class="work-box h-100">
+              <div class="work-img">
+                <img src="https://media.licdn.com/dms/image/v2/D5622AQGscTUt5jgqlw/feedshare-shrink_1280/B56Zjr3GbOH8A4-/0/1756303748540?e=1760572800&v=beta&t=ypgiDhbHRN0P1QUtsJ-gj8liPWJ0c1yszQdyQW_P2JM" class="cert-img" alt="Red Team Analyst">
+              </div>
+              <div class="work-content">
+                <div class="row">
+                  <div class="col-sm-8">
+                    <h2 class="w-title">Red Team Analyst</h2>
+                    <div class="w-more">
+                      <span>Certified Professional</span>
+                    </div>
+                    <p>Specialized in offensive security techniques</p>
+                  </div>
+                  <div class="col-sm-4">
+                    <div class="w-like">
+                      <a href="#"><i class="bi bi-award"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- End Coding Profiles Section -->
+
+    <!-- ======= Achievements Section ======= -->
+    <section id="achievements" class="resume">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Achievements</h2>
+          <p>Recognition and accomplishments that demonstrate my technical skills and competitive programming excellence.</p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-6" data-aos="fade-up">
+            <div class="resume-item">
+              <h4>Competitive Programming Highlights</h4>
+              <h5>April 2022 - April 2025</h5>
+              <ul>
+                <li>Achieved global rank 4939 in Codeforces Educational Round 171 (Div. 2).</li>
+                <li>Secured rank 468 in CodeChef Starter 150.</li>
+                <li>Obtained rank 3653 in LeetCode Weekly Contest 419.</li>
+                <li>Currently in the green zone (1200+ rating) on Codeforces.</li>
+              </ul>
+            </div>
+            
+            <div class="resume-item">
+              <h4>Problem Solving Track Record</h4>
+              <h5>April 2022 - April 2025</h5>
+              <ul>
+                <li>Solved over 1500+ problems across multiple coding platforms including Codeforces, LeetCode, CodeChef, and GFG.</li>
+                <li>Mastered various algorithmic techniques including dynamic programming, graph theory, and data structures.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="resume-item">
+              <h4>ICPC 2024 Preliminary Round Champion</h4>
+              <h5>2024</h5>
+              <ul>
+                <li>Secured 1st position in the ICPC 2024 preliminary round at the college level.</li>
+                <li>Outperformed all participants from our college in a highly competitive environment.</li>
+                <li>Demonstrated exceptional problem-solving skills and algorithmic knowledge.</li>
+              </ul>
+            </div>
+            
+            <div class="resume-item">
+              <h4>Leadership & Teaching</h4>
+              <h5>April 2024 - April 2025</h5>
+              <ul>
+                <li>Led the Competitive Coding Club as Head Organizer at Google Developer Student Club.</li>
+                <li>Successfully taught Data Structures and Algorithms in C++ to over 900 students.</li>
+                <li>Organized various coding competitions and workshops to foster programming skills among peers.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- End Achievements Section -->
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <div class="container">
+      <div class="credits">
+        <p>
+          &copy; 2025 Ansuman Mohapatra<br>
+          Computer Science Student & Competitive Programmer
+        </p>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Isotope for portfolio filtering -->
+  <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
+
+  <script>
+    // Mobile nav toggle
+    document.querySelector('.mobile-nav-toggle').addEventListener('click', function() {
+      document.querySelector('body').classList.toggle('mobile-nav-active');
+      this.classList.toggle('bi-list');
+      this.classList.toggle('bi-x');
+    });
+
+    // Navigation active state
+    const navLinks = document.querySelectorAll('.nav-menu a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function() {
+        navLinks.forEach(item => item.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Portfolio isotope and filter
+    window.addEventListener('load', () => {
+      let portfolioContainer = document.querySelector('.portfolio-container');
+      if (portfolioContainer) {
+        let portfolioIsotope = new Isotope(portfolioContainer, {
+          itemSelector: '.portfolio-item'
+        });
+        
+        let portfolioFilters = document.querySelectorAll('#portfolio-flters li');
+        portfolioFilters.forEach(filter => {
+          filter.addEventListener('click', function(e) {
+            e.preventDefault();
+            portfolioFilters.forEach(el => el.classList.remove('filter-active'));
+            this.classList.add('filter-active');
+            portfolioIsotope.arrange({
+              filter: this.getAttribute('data-filter')
+            });
+          });
+        });
+      }
+    });
+
+    // Back to top button
+    const backToTop = document.querySelector('.back-to-top');
+    if (backToTop) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+          backToTop.classList.add('active');
+        } else {
+          backToTop.classList.remove('active');
+        }
+      });
+    }
+
+    // Smooth scrolling for navigation
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      if (link.hash) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          let section = document.querySelector(this.hash);
+          if (section) {
+            window.scrollTo({
+              top: section.offsetTop - 20,
+              behavior: 'smooth'
+            });
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
